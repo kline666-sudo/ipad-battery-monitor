@@ -141,10 +141,14 @@ def iso(t):
 
 def classify(username: str, name: str):
     for key in (username, name):
-        key = (key or "").upper()
+        key = (key or "").strip().upper()
+        if not key:
+            continue
         for prefix, label, kind in CARTS:
-            if re.search(rf"(^|[-_]){re.escape(prefix)}[-_]", key):
-                m = re.search(r"-(\d+)\s*$", key)
+            p = re.escape(prefix.upper())
+            # 支援開頭或 -/_ 分隔的前綴，且前綴後可接 -、_、數字或結尾（如 E-07、iPad-E07、G01）
+            if re.search(rf"(^|[-_]){p}(?=$|[-_]|\d)", key):
+                m = re.search(r"(\d+)\s*$", key)
                 return prefix, label, kind, (int(m.group(1)) if m else None)
     return "OTHER", OTHER, "other", None
 
