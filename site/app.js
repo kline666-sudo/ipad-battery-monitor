@@ -6,7 +6,7 @@
   const REFRESH_MS = 5 * 60 * 1000;
   // 每 30 分鐘抓一次；保留排程與發布延遲空間，超過 70 分鐘才提醒「可能延遲」
   const STALE_DATA_MIN = 70;
-  const APP_VERSION = '1.10.1'; // 改版時同步改 sw.js、version.json、index.html 的 ?v=
+  const APP_VERSION = '1.10.2'; // 改版時同步改 sw.js、version.json、index.html 的 ?v=
   const FLAG = {
     critical: { t: '電量危險', c: 'var(--crit)' },
     low: { t: '電量偏低', c: 'var(--low)' },
@@ -165,7 +165,7 @@
         </div>
         <button class="open" data-id="${d.id}" type="button">
           <div class="mission-heading"><div class="where">${esc(where(d))}</div><span class="mission-state">${isDone(d) ? '✓ 已標記檢查' : '● 待檢查'}</span></div>
-          <div class="meta">${esc(d.name)}・使用者：${esc(d.user || '—')}・${ago(d.reportedAt)}回報${d.trend != null && d.trend !== 0 ? `・比上次${d.trend > 0 ? '多' : '少'} ${Math.abs(d.trend)}%` : ''}</div>
+          <div class="meta">${esc(d.name)}・使用者：${esc(d.user || '—')}・最後登入：${esc(d.lastLogin || '—')}・${ago(d.reportedAt)}回報${d.trend != null && d.trend !== 0 ? `・比上次${d.trend > 0 ? '多' : '少'} ${Math.abs(d.trend)}%` : ''}</div>
           <div class="mission-bottom"><div class="tags">${tags(d)}</div><span class="mission-detail">查看詳情 →</span></div>
         </button>
         <label class="done-box"><input type="checkbox" data-done="${esc(d.id)}" aria-label="${esc(where(d))}已檢查" ${isDone(d) ? 'checked' : ''}><span>已檢查</span></label>
@@ -312,6 +312,7 @@
         <dt>目前電量</dt><dd>${batt(d)}</dd>
         <dt>裝置名稱</dt><dd>${esc(d.name)}</dd>
         <dt>Jamf 使用者</dt><dd>${esc(d.user || '—')}</dd>
+        <dt>最後登入帳號</dt><dd>${esc(d.lastLogin || '—')}</dd>
         <dt>機型</dt><dd>${esc(d.model)}</dd>
         <dt>電量回報時間</dt><dd>${when(d.reportedAt)}（${ago(d.reportedAt)}）</dd>
         <dt>最後連線時間</dt><dd>${when(d.contactAt)}（${ago(d.contactAt)}）</dd>
