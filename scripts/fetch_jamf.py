@@ -205,6 +205,9 @@ def build(devs, prev, now):
         did = str(x.get("mobileDeviceId"))
         name = g.get("displayName") or ""
         user = ul.get("username") or ""
+        email = ul.get("emailAddress") or ""
+        # 測試階段只輸出遮罩版，避免學生 mail 完整公開在 data.json
+        email_masked = (email[:2] + "***@" + email.split("@", 1)[1]) if "@" in email else email
         last_login = g.get("lastLoggedInUsernameSelfService") or g.get("lastLoggedInUsernameMdm") or ""
         last_login_at = parse_time(g.get("lastLoggedInUsernameSelfServiceTimestamp") or g.get("lastLoggedInUsernameMdmTimestamp"))
         cart, cart_label, kind, slot = classify(user, name)
@@ -255,7 +258,7 @@ def build(devs, prev, now):
             "id": did, "name": name, "user": user, "cart": cart, "cartLabel": cart_label,
             "kind": kind, "slot": slot, "model": h.get("model") or "", "battery": bat,
             "reportedAt": iso(rep), "contactAt": iso(contact), "trend": trend,
-            "lastLogin": last_login, "lastLoginAt": iso(last_login_at),
+            "lastLogin": last_login, "lastLoginAt": iso(last_login_at), "emailMasked": email_masked,
             "flags": flags, "nightOf": night_of, "history": hist,
         })
     return out
