@@ -388,3 +388,50 @@ main { padding: clamp(16px, 2vw, 28px) 0 40px; display: grid; gap: clamp(16px, 2
   .update-bar span { flex-basis: 100%; }
   .update-bar button { flex: 1; }
 }
+
+/* MUUUUU 風格層 v1.12.0：中性米灰底＋單一深色錨點、髮絲線、留白、圓角無陰影、莫蘭迪降飽和 */
+:root {
+  --bg: #f4f1ec; --card: #fbfaf7; --ink: #3a4148; --muted: #7a8288; --line: #ddd8cf;
+  --brand: #5f7a82; --brand-2: #b98a7e;
+  --ok: #7d9b76; --low: #c99a4a; --crit: #b85c50; --night: #8a84a8; --stale: #a8adb0;
+  --radius: 12px; --shadow: none;
+}
+.top { background: rgba(251,250,247,.92); backdrop-filter: blur(8px); }
+.brand img, .footer-brand img { box-shadow: none; }
+.panel, .tile, .mission-board .todo { box-shadow: none; border: 1px solid var(--line); }
+.tile { border-top: 2px solid var(--c, var(--brand)); }
+.panel h2 { letter-spacing: .02em; }
+.mission-progress { background: #eef0ec; border-radius: 999px; }
+.mission-energy { border-radius: 50%; }
+.mission-board .todo { border-radius: 12px; border-left-width: 2px; }
+.mission-board .done-box { background: #f0eee8; border-radius: 10px; }
+.pixel-cart { border: 1px solid var(--line); border-radius: 12px; background: var(--card); box-shadow: none; overflow: hidden; }
+.pixel-cart-head { background: transparent; border-bottom: 1px solid var(--line); color: var(--ink); padding: 16px 18px 10px; }
+.pixel-cart-head h3 { color: var(--ink); font-size: 19px; letter-spacing: .02em; }
+.pixel-caption { color: var(--brand); letter-spacing: .22em; }
+.pixel-cart-head .sum { color: var(--muted); }
+.pixel-cart-head .sum b { color: var(--crit); }
+.pixel-cart .slots { background-image: none; background: transparent; padding: 16px 18px; gap: 10px; }
+.pixel-cart .slot { border: 1px solid var(--line); border-radius: 10px; background: #fff; box-shadow: none; padding: 8px; }
+.pixel-cart .slot:hover { transform: none; box-shadow: none; border-color: var(--brand); }
+.pixel-cart .slot .n { font-family: inherit; font-weight: 600; color: var(--muted); }
+.pixel-cart .slot .v { font-family: inherit; font-weight: 700; color: var(--ink); letter-spacing: 0; font-variant-numeric: tabular-nums; }
+.pixel-meter { border: 0; background: #ece9e2; border-radius: 999px; height: 6px; padding: 0; overflow: hidden; }
+.pixel-meter-fill { background: var(--c); border-radius: 999px; }
+.pixel-cart .slot-state { background: #eef0ec; color: var(--muted); border-radius: 999px; }
+.pixel-cart .slot.status-critical { background: #f7e9e6; border-color: #d9a49c; outline: none; }
+.pixel-cart .slot.status-low { background: #f7efe0; border-color: #dec39a; outline: none; }
+.pixel-cart .slot.status-review { background: #eceaf2; border-color: #c2bcd4; outline: none; }
+.pixel-cart .slot.status-old, .pixel-cart .slot.status-missing { background: repeating-linear-gradient(135deg, #efede8 0 6px, #f7f5f0 6px 12px); border-color: var(--line); outline: none; }
+.pixel-cart .slot-status { border-radius: 999px; background: #9aa1a4; }
+.pixel-cart .status-critical .slot-status, .pixel-cart .status-critical .slot-state { background: var(--crit); }
+.pixel-cart .status-low .slot-status, .pixel-cart .status-low .slot-state { background: #b07f2e; }
+.pixel-cart .status-review .slot-status, .pixel-cart .status-review .slot-state, .pixel-cart .slot.has-secondary .slot-state { background: var(--night); }
+.slot-jamf { border: 1px solid var(--line); border-radius: 10px; background: transparent; color: var(--brand); }
+.slot-jamf:hover { background: var(--brand); color: #fff; }
+.pixel-cart-foot { border-top: 1px solid var(--line); background: transparent; color: var(--muted); padding: 8px 18px 14px; }
+.stale-jamf { background: transparent; color: var(--brand); }
+.stale-jamf:hover { background: var(--brand); color: #fff; }
+.site-footer { background: transparent; }
+.update-bar { background: #46565e; }
+.btn-update { background: #e8dcc8; color: #4a3f2a; }
