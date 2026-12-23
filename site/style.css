@@ -140,7 +140,7 @@ main { padding: clamp(16px, 2vw, 28px) 0 40px; display: grid; gap: clamp(16px, 2
 .c-stale { background: repeating-linear-gradient(45deg, #c9ced3 0 4px, #e7e9eb 4px 8px); }
 
 /* 充電車 */
-.carts { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr)); gap: 14px; align-items: start; }
+.carts { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 430px)); gap: 18px; align-items: start; justify-content: center; }
 .cart { border: 1px solid var(--line); border-radius: 14px; padding: 14px; background: #fcfbf8; }
 .cart-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
 .cart-head h3 { font-size: var(--fs-md); }
@@ -178,8 +178,8 @@ main { padding: clamp(16px, 2vw, 28px) 0 40px; display: grid; gap: clamp(16px, 2
 .pixel-cart-head .sum { color: #eef3df; font-size: 13px; }
 .pixel-cart-head .sum b { color: #ffe18e; }
 .pixel-cart .slots {
-  grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
-  gap: 8px; padding: 14px; background-image: radial-gradient(#bccdb8 1px, transparent 1px); background-size: 10px 10px;
+  grid-template-columns: repeat(auto-fill, minmax(56px, 1fr));
+  gap: 7px; padding: 12px; background-image: radial-gradient(#bccdb8 1px, transparent 1px); background-size: 10px 10px;
 }
 .pixel-cart .slot {
   min-width: 0; min-height: 84px; height: auto; display: flex; flex-direction: column;
