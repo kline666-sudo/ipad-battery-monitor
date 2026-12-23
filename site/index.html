@@ -28,7 +28,7 @@
 <meta name="twitter:title" content="iPad 電量監控站｜石門國小資訊組">
 <meta name="twitter:description" content="每 30 分鐘自動從 Jamf 巡查全校 iPad 電量，找出可能沒插好或壞掉的充電線。">
 <meta name="twitter:image" content="https://cagoooo.github.io/ipad-battery-monitor/og.png?v=1.3.0">
-<link rel="stylesheet" href="style.css?v=1.10.4">
+<link rel="stylesheet" href="style.css?v=1.11.0">
 </head>
 <body>
 <header class="top">
@@ -43,7 +43,7 @@
     <div class="status" id="status">
       <span class="dot"></span><span id="statusText">讀取中…</span>
       <button class="btn-ghost" id="reload" type="button" title="重新讀取">↻ 重新整理</button>
-      <button class="btn-ghost" id="printSheetBtn" type="button" title="印出各充電車的格子圖，帶到現場比對">🖨️ 列印巡車單</button>
+      <button class="btn-ghost" id="printSheetBtn" type="button" title="印出各充電車的格子圖，帶到現場比對">列印巡車單</button>
     </div>
   </div>
 </header>
@@ -55,14 +55,14 @@
     <div class="panel-head">
       <div>
         <span class="mission-eyebrow">✨ 今日巡檢任務</span>
-        <h2>🔧 今天要去檢查的平板</h2>
+        <h2>今天要去檢查的平板</h2>
         <p class="hint">找到需要留意的平板，確認充電狀況後打勾。平板回報新電量時，勾選會自動取消。</p>
         <p class="mission-progress" id="missionProgress" aria-live="polite"></p>
       </div>
       <div class="controls">
         <label class="chk"><input type="checkbox" id="showTeacher"> 包含老師機</label>
         <label class="chk"><input type="checkbox" id="hideDone"> 隱藏已檢查</label>
-        <button class="btn" id="copyList" type="button">📋 複製清單</button>
+        <button class="btn" id="copyList" type="button">複製清單</button>
       </div>
     </div>
     <div id="todoList" class="todo-list"></div>
@@ -71,7 +71,7 @@
   <section class="panel">
     <div class="panel-head">
       <div>
-        <h2>🛒 充電車總覽</h2>
+        <h2>充電車總覽</h2>
         <p class="hint">每張卡片是一台平板，色條長度代表回報電量；卡片顏色與文字標示狀態。角標「夜」代表半夜沒充飽、「續」代表連續低電量。資料過期或未知時優先顯示灰色（超過 1 個月轉橘色、超過 2 個月轉紅色），其餘先顯示較急的電量狀態。需要留意的格子下方有「🔧Jamf」可直接排查。點一下查看詳情。</p>
       </div>
       <div class="legend">
@@ -90,7 +90,7 @@
   <section class="panel">
     <div class="panel-head">
       <div>
-        <h2>📴 失聯的平板</h2>
+        <h2>失聯的平板</h2>
         <p class="hint">超過 <b data-t="staleDays">3</b> 天沒跟 Jamf 聯絡，畫面上的電量是舊的。可能沒電關機、沒連網、放車的地方停電或遺失，建議找出來開機連上 Wi-Fi。時間是「最後一次連線」。<strong>橘色是超過 1 個月、紅色是超過 2 個月</strong>。按右側「🔧 Jamf」直接到後台排查（需網管登入）。</p>
       </div>
     </div>
@@ -101,7 +101,7 @@
   <section class="panel">
     <div class="panel-head">
       <div>
-        <h2>⏳ 有連線，但電量沒更新的平板</h2>
+        <h2>有連線，但電量沒更新的平板</h2>
         <p class="hint"><b data-t="staleDays">3</b> 天內還有跟 Jamf 聯絡，所以不算失聯；只是超過 <b data-t="staleDays">3</b> 天沒交回新的電量。可以解鎖喚醒平板，若一直沒更新再到 Jamf 檢查。時間是「電量資料的時間」。按右側「🔧 Jamf」直接到後台排查（需網管登入）。</p>
       </div>
     </div>
@@ -109,7 +109,7 @@
   </section>
 
   <section class="panel how">
-    <h2>📘 這個監控站怎麼運作？</h2>
+    <h2>這個監控站怎麼運作？</h2>
     <ol>
       <li><strong>每 30 分鐘自動抓一次</strong>：系統自動登入 Jamf，讀取全校平板的最新電量，不用再每天手動登入查。</li>
       <li><strong>每次都請平板主動回報</strong>：每次抓資料時，系統也會請所有平板馬上回報電量；有開機、連上 Wi-Fi 的平板幾分鐘內就會回報，下一次抓資料（約 30 分鐘後）就會顯示在網頁上。關機、沒連網的平板回報不了，所以每台都會標示「多久前回報」，時間越久越不準。</li>
@@ -132,26 +132,26 @@
       <div><strong>iPad 電量監控站</strong><span>早一步發現沒充到電的平板，學生上課不用等。</span></div>
     </div>
     <ul class="footer-points">
-      <li><span class="fp-icon">⏱️</span><div><strong>自動更新</strong><small>每 30 分鐘從 Jamf 抓一次</small></div></li>
-      <li><span class="fp-icon">🔌</span><div><strong>找出充電線問題</strong><small>半夜沒充飽、連續低電量自動標記</small></div></li>
-      <li><span class="fp-icon">🔒</span><div><strong>不放個人資料</strong><small>只顯示編號、電量與回報時間</small></div></li>
+      <li><div><strong>自動更新</strong><small>每 30 分鐘從 Jamf 抓一次</small></div></li>
+      <li><div><strong>找出充電線問題</strong><small>半夜沒充飽、連續低電量自動標記</small></div></li>
+      <li><div><strong>不放個人資料</strong><small>只顯示編號、電量與回報時間</small></div></li>
     </ul>
   </div>
   <div class="wrap footer-bottom">
     <p class="site-credit">Made with <span class="site-credit__heart" aria-label="愛心">❤️</span> by
       <a href="https://cagoooo.github.io/Akai/" target="_blank" rel="noopener noreferrer" class="site-credit__author">阿凱老師</a>
       <span class="footer-school"><span class="footer-dot" aria-hidden="true">・</span><span data-school="fullName">桃園市龍潭區石門國民小學</span></span></p>
-    <p class="version-tag">v1.10.4</p>
+    <p class="version-tag">v1.11.0</p>
   </div>
 </footer>
 
 <div class="toast" id="toast" role="status"></div>
 <div id="printSheet" class="print-sheet" aria-hidden="true"></div>
 <div class="update-bar" id="updateBar" role="status" aria-live="polite" hidden>
-  <span>🎉 監控站有新版本 <strong id="updateVer"></strong>，重新整理就能用到最新功能</span>
+  <span>監控站有新版本 <strong id="updateVer"></strong>，重新整理就能用到最新功能</span>
   <button type="button" class="btn-update" id="updateNow">立即更新</button>
   <button type="button" class="btn-later" id="updateLater" aria-label="稍後再說">稍後</button>
 </div>
-<script src="app.js?v=1.10.4"></script>
+<script src="app.js?v=1.11.0"></script>
 </body>
 </html>

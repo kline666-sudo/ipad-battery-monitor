@@ -30,7 +30,7 @@ button { font: inherit; cursor: pointer; }
 
 /* 頂部 */
 .top { background: var(--card); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 10; }
-.top::before { content: ""; display: block; height: 4px; background: linear-gradient(90deg, var(--brand), var(--brand-2)); }
+
 .top-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 0; flex-wrap: wrap; }
 .brand { display: flex; align-items: center; gap: 12px; }
 .brand img { border-radius: 12px; box-shadow: var(--shadow); }
@@ -89,20 +89,20 @@ main { padding: clamp(16px, 2vw, 28px) 0 40px; display: grid; gap: clamp(16px, 2
 .empty { padding: 28px; text-align: center; color: var(--muted); border: 2px dashed var(--line); border-radius: 12px; grid-column: 1 / -1; }
 
 /* 明亮的巡檢任務板，與下方像素充電車維持不同視覺。 */
-.mission-board { background: linear-gradient(135deg, #f5f3ff 0%, #f5fbff 54%, #fff8ed 100%); border: 1px solid #e3dff6; }
+.mission-board { background: var(--card); border: 1px solid var(--line); }
 .mission-board .panel-head { align-items: end; }
-.mission-eyebrow { display: inline-block; margin-bottom: 7px; padding: 4px 11px; border-radius: 999px; background: #e8e1ff; color: #4b379a; font-size: 12px; font-weight: 800; letter-spacing: .06em; }
-.mission-board h2 { color: #26334e; }
-.mission-board .hint { max-width: 60ch; color: #52617b; }
-.mission-progress { display: inline-flex; margin: 10px 0 0; padding: 4px 11px; border-radius: 9px; background: #fff; color: #40567c; font-size: 13px; font-weight: 700; box-shadow: 0 2px 8px #58629112; }
-.mission-board .chk { background: #ffffffd9; border-color: #ddd9ed; color: #394763; }
-.mission-board .btn { border: 0; background: #6751c5; box-shadow: 0 3px 0 #4a379c; }
-.mission-board .btn:hover { background: #5942b3; }
+.mission-eyebrow { display: none; }
+.mission-board h2 { color: var(--ink); }
+.mission-board .hint { max-width: 60ch; color: var(--muted); }
+.mission-progress { display: inline-flex; margin: 10px 0 0; padding: 4px 11px; border-radius: 9px; background: #f3f0e7; color: var(--brand); font-size: 13px; font-weight: 700; }
+.mission-board .chk { background: var(--card); border-color: var(--line); color: var(--ink); }
+.mission-board .btn { background: var(--brand); border-color: var(--brand); }
+.mission-board .btn:hover { filter: brightness(1.08); }
 .mission-board .todo-list { grid-template-columns: repeat(auto-fill, minmax(min(100%, 360px), 1fr)); gap: 12px; }
 .mission-board .todo {
   position: relative; min-width: 0; display: grid; grid-template-columns: 76px minmax(0, 1fr) auto;
-  gap: 10px; align-items: center; padding: 12px; border: 1px solid #e6e2f1; border-left: 5px solid var(--c);
-  border-radius: 20px; background: #fff; box-shadow: 0 6px 16px #42567a12;
+  gap: 10px; align-items: center; padding: 12px; border: 1px solid var(--line); border-left: 5px solid var(--c);
+  border-radius: 20px; background: #fff; box-shadow: var(--shadow);
 }
 .mission-board .todo.done { opacity: 1; background: #f8fcf9; border-color: #cee6d6; border-left-color: #62a87c; }
 .mission-energy { width: 70px; height: 70px; border-radius: 23px; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; background: color-mix(in srgb, var(--c) 13%, #fff); color: var(--c); }
@@ -113,14 +113,14 @@ main { padding: clamp(16px, 2vw, 28px) 0 40px; display: grid; gap: clamp(16px, 2
 .mission-board .open { min-width: 0; border-radius: 8px; }
 .mission-board .open:focus-visible { outline: 3px solid #255eb8; outline-offset: 4px; }
 .mission-heading { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 8px; }
-.mission-state { display: inline-block; color: #7051b1; font-size: 11px; font-weight: 800; white-space: nowrap; }
+.mission-state { display: inline-block; color: var(--brand); font-size: 11px; font-weight: 800; white-space: nowrap; }
 .mission-board .done .mission-state { color: #277445; }
-.mission-board .todo .where { color: #23334b; overflow-wrap: anywhere; }
-.mission-board .todo .meta { color: #53647c; font-size: 12px; overflow-wrap: anywhere; }
+.mission-board .todo .where { color: var(--ink); overflow-wrap: anywhere; }
+.mission-board .todo .meta { color: var(--muted); font-size: 12px; overflow-wrap: anywhere; }
 .mission-bottom { display: flex; flex-wrap: wrap; gap: 2px 8px; align-items: center; margin-top: 4px; }
 .mission-board .todo .tags { margin-top: 0; }
 .mission-board .tag { font-size: 12px; }
-.mission-detail { display: inline-block; color: #5940a3; font-size: 12px; font-weight: 700; white-space: nowrap; }
+.mission-detail { display: inline-block; color: var(--brand); font-size: 12px; font-weight: 700; white-space: nowrap; }
 .mission-board .done-box { align-self: stretch; justify-content: center; min-width: 48px; padding: 5px; color: #475a69; font-weight: 700; border-radius: 12px; background: #f3f5fa; }
 .mission-board .done .done-box { background: #e3f5e9; color: #286340; }
 .mission-board .done-box input { width: 25px; height: 25px; }
@@ -276,8 +276,8 @@ main { padding: clamp(16px, 2vw, 28px) 0 40px; display: grid; gap: clamp(16px, 2
 .toast.show { transform: translateX(-50%) translateY(0); }
 
 /* 頁尾 */
-.site-footer { background: linear-gradient(#efeadf, #e9e2d3); border-top: 1px solid var(--line); margin-top: 20px; }
-.site-footer::before { content: ""; display: block; height: 4px; background: linear-gradient(90deg, var(--brand), var(--brand-2)); }
+.site-footer { background: #efeadf; border-top: 1px solid var(--line); margin-top: 20px; }
+
 .footer-inner { display: grid; grid-template-columns: 1.1fr 2fr; gap: 24px; padding: 28px 0 18px; align-items: center; }
 .footer-brand { display: flex; gap: 12px; align-items: center; }
 .footer-brand img { border-radius: 12px; box-shadow: var(--shadow); }
