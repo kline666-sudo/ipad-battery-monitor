@@ -435,3 +435,41 @@ main { padding: clamp(16px, 2vw, 28px) 0 40px; display: grid; gap: clamp(16px, 2
 .site-footer { background: transparent; }
 .update-bar { background: #46565e; }
 .btn-update { background: #e8dcc8; color: #4a3f2a; }
+
+/* MUUUUU 強化層 v1.13.0：留白加大、字級落差拉大、英文微標籤 */
+main { padding: clamp(28px, 4vw, 56px) 0 64px; gap: clamp(28px, 4vw, 48px); }
+.panel { padding: clamp(24px, 3.5vw, 44px); }
+.panel-head { margin-bottom: 28px; }
+.panel h2 { font-size: clamp(28px, 2rem + 1.5vw, 44px); font-weight: 800; letter-spacing: .01em; }
+.hint { font-size: 13px; letter-spacing: .04em; }
+.brand h1 { font-size: clamp(22px, 1.4rem + 1vw, 32px); letter-spacing: .02em; }
+.brand p { font-size: 12px; letter-spacing: .18em; text-transform: uppercase; }
+.tiles { gap: clamp(14px, 2vw, 28px); }
+.tile { padding: 28px 24px; }
+.tile .num { font-size: clamp(40px, 2.4rem + 2vw, 64px); font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.tile .lbl { font-size: 13px; letter-spacing: .14em; }
+.tile small { font-size: 12px; }
+.mission-board .todo-list { gap: 18px; }
+.mission-board .todo { padding: 20px; }
+.mission-energy { width: 84px; height: 84px; }
+.mission-energy strong { font-size: 26px; font-variant-numeric: tabular-nums; }
+.carts { gap: 28px; }
+.pixel-cart-head { padding: 24px 26px 14px; }
+.pixel-cart-head h3 { font-size: clamp(24px, 1.5rem + 1vw, 34px); font-weight: 800; }
+.pixel-caption { font-size: 11px; letter-spacing: .3em; }
+.pixel-cart .slots { padding: 24px 26px; gap: 14px; }
+.pixel-cart .slot { padding: 12px; min-height: 96px; }
+.pixel-cart .slot .v { font-size: 26px; }
+.pixel-cart-foot { padding: 10px 26px 20px; font-size: 12px; letter-spacing: .06em; }
+.legend { gap: 22px; font-size: 13px; letter-spacing: .04em; }
+.stale-list { gap: 24px; }
+.footer-inner { padding: 44px 0 24px; }
+@media (max-width: 640px) {
+  main { gap: 24px; padding-top: 24px; }
+  .panel { padding: 20px 18px; }
+  .panel h2 { font-size: 28px; }
+  .tile { padding: 20px 18px; }
+  .tile .num { font-size: 40px; }
+  .pixel-cart-head { padding: 18px 18px 10px; }
+  .pixel-cart .slots { padding: 16px 18px; gap: 10px; }
+}
