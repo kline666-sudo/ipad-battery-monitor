@@ -616,3 +616,17 @@ main { padding:24px 0 48px; gap:24px; }
 @media (max-width:719px){
   .carts>.cart-lg,.carts>.cart-md,.carts>.cart-sm { grid-column:span 1; }
 }
+
+/* 小車長條式 v1.19.0：標題在左、格子橫向一排，不占方塊大卡片 */
+@media (min-width:720px){
+  .carts>.cart-sm { grid-column:1 / -1; }
+  .cart-sm { display:grid; grid-template-columns:240px minmax(0,1fr); align-items:stretch; }
+  .cart-sm .pixel-cart-head { border-bottom:0; border-right:1px solid var(--line); align-content:center; }
+  .cart-sm .slots { grid-template-columns:repeat(auto-fit,minmax(76px,124px)); justify-content:start; align-content:center; padding:12px 16px; }
+  .cart-sm .slot { min-height:84px; }
+  .cart-sm .pixel-cart-foot { display:none; }
+}
+@media (max-width:719px){
+  .cart-sm .slots { grid-template-columns:repeat(4,1fr); }
+  .cart-sm .pixel-cart-foot { display:none; }
+}
