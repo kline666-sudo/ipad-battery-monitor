@@ -6,7 +6,7 @@
   const REFRESH_MS = 5 * 60 * 1000;
   // 每 30 分鐘抓一次；保留排程與發布延遲空間，超過 70 分鐘才提醒「可能延遲」
   const STALE_DATA_MIN = 70;
-  const APP_VERSION = '1.17.0'; // 改版時同步改 sw.js、version.json、index.html 的 ?v=
+  const APP_VERSION = '1.18.0'; // 改版時同步改 sw.js、version.json、index.html 的 ?v=
   const FLAG = {
     critical: { t: '電量危險', c: 'var(--crit)' },
     low: { t: '電量偏低', c: 'var(--low)' },
@@ -187,7 +187,8 @@
       const unknown = list.filter((d) => d.battery == null && !d.flags.includes('stale')).length;
       const overdue = list.filter((d) => overdueTier(d)).length;
       const teachersOnly = list.every((d) => d.kind === 'teacher');
-      return `<div class="cart pixel-cart ${teachersOnly ? 'teacher-cart' : ''}"><div class="cart-head pixel-cart-head"><div><span class="pixel-caption">充電車</span><h3>${esc(k)}</h3></div>
+      const sizeCls = list.length >= 20 ? 'cart-lg' : list.length >= 9 ? 'cart-md' : 'cart-sm';
+      return `<div class="cart pixel-cart ${sizeCls} ${teachersOnly ? 'teacher-cart' : ''}" data-count="${list.length}"><div class="cart-head pixel-cart-head"><div><span class="pixel-caption">充電車</span><h3>${esc(k)}</h3></div>
         <span class="sum">${list.length} 台${bad ? `・<b>${bad} 台要注意</b>` : (stale || unknown ? '' : '・正常')}${stale ? `・${stale} 台電量過期` : ''}${overdue ? `・<b class="sum-overdue">${overdue} 台逾 1 個月</b>` : ''}${unknown ? `・${unknown} 台電量未知` : ''}</span></div>
         <div class="slots">${list.map((d) => {
           const old = d.flags.includes('stale');

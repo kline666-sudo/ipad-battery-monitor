@@ -586,3 +586,33 @@ main { padding:24px 0 48px; gap:24px; }
   .brand { justify-content:center; }
   .status { justify-content:center; }
 }
+
+/* 車寬依台數比例 v1.18.0：30 台大車佔大欄、4 台小車只佔窄欄，不再等寬 */
+.carts { grid-auto-flow: dense; }
+@media (min-width:1500px){
+  .carts { grid-template-columns:repeat(12,1fr); }
+  .carts>.cart-lg { grid-column:span 5; }
+  .carts>.cart-md { grid-column:span 4; }
+  .carts>.cart-sm { grid-column:span 2; }
+  .cart-lg .slots { grid-template-columns:repeat(6,1fr); }
+  .cart-md .slots { grid-template-columns:repeat(4,1fr); }
+  .cart-sm .slots { grid-template-columns:repeat(2,1fr); }
+}
+@media (min-width:1100px) and (max-width:1499px){
+  .carts { grid-template-columns:repeat(12,1fr); }
+  .carts>.cart-lg,.carts>.cart-md { grid-column:span 6; }
+  .carts>.cart-sm { grid-column:span 3; }
+  .cart-lg .slots,.cart-md .slots { grid-template-columns:repeat(5,1fr); }
+  .cart-sm .slots { grid-template-columns:repeat(2,1fr); }
+}
+@media (min-width:720px) and (max-width:1099px){
+  .carts { grid-template-columns:repeat(6,1fr); }
+  .carts>.cart-lg { grid-column:span 6; }
+  .carts>.cart-md,.carts>.cart-sm { grid-column:span 3; }
+  .cart-lg .slots { grid-template-columns:repeat(6,1fr); }
+  .cart-md .slots { grid-template-columns:repeat(3,1fr); }
+  .cart-sm .slots { grid-template-columns:repeat(2,1fr); }
+}
+@media (max-width:719px){
+  .carts>.cart-lg,.carts>.cart-md,.carts>.cart-sm { grid-column:span 1; }
+}
