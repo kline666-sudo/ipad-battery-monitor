@@ -485,3 +485,45 @@ main { padding: clamp(28px, 4vw, 56px) 0 64px; gap: clamp(28px, 4vw, 48px); }
 .pixel-cart .status-review .slot-status, .pixel-cart .status-review .slot-state { background: #5940ac; color: #fff; }
 .pixel-cart .slot.flag { outline-width: 3px; }
 .tile .num { font-variant-numeric: tabular-nums; }
+
+/* 技能收斂層 v1.15.0（no-slop-ui/anti-ui-slop/baseline-ui）：圓角三級、對比、編號深框、動效≤200ms */
+:root { --muted:#5d686e; --brand:#4f6b73; --radius:12px; }
+.top { background:var(--card); backdrop-filter:none; }
+h1,h2,h3 { text-wrap:balance; }
+.hint,.how li { text-wrap:pretty; letter-spacing:0; }
+.brand p { letter-spacing:.04em; text-transform:none; }
+.tile .lbl { letter-spacing:.04em; }
+.pixel-caption { letter-spacing:.08em; }
+.panel,.tile,.pixel-cart,.cart,.detail { border-radius:12px; }
+.mission-board .todo,.stale-item,.priority,.empty,.how { border-radius:12px; }
+.btn,.btn-ghost,.chk,.slot-jamf,.stale-jamf,.mission-board .done-box { border-radius:8px; min-height:44px; }
+.btn,.btn-ghost,.chk { display:inline-flex; align-items:center; }
+.pixel-cart .slot { border-radius:8px; }
+.mission-energy { border-radius:12px; }
+.detail { box-shadow:0 8px 28px rgba(30,40,40,.18); }
+.empty { border:1px dashed #b9b2a4; background:#f8f6f1; padding:24px; }
+.pixel-cart .slot .n { font-size:16px; font-weight:800; color:var(--ink); background:#fff; border:2px solid #3a4148; border-radius:8px; padding:1px 7px; font-variant-numeric:tabular-nums; }
+.pixel-cart .slot .v,.tile .num,.mission-energy strong { font-variant-numeric:tabular-nums; }
+button,a,.chk { transition:background-color .16s ease,color .16s ease,border-color .16s ease; }
+.slot:hover,.pixel-cart .slot:hover { transform:none; }
+.toast { transition:transform .2s ease-out; bottom:calc(24px + env(safe-area-inset-bottom)); }
+.update-bar { border-radius:12px; bottom:calc(20px + env(safe-area-inset-bottom)); box-shadow:0 8px 24px rgba(0,0,0,.2); }
+.update-bar button { border-radius:8px; min-height:44px; }
+:focus-visible { outline:3px solid #255eb8; outline-offset:2px; }
+@media (prefers-reduced-motion:reduce){ *,*::before,*::after{transition:none!important;animation:none!important} }
+@media (max-width:640px){
+  main{gap:16px;padding:16px 0 40px}
+  .panel{padding:16px}
+  .panel h2{font-size:24px}
+  .panel-head{margin-bottom:16px}
+  .tiles{gap:8px}
+  .tile{padding:16px}
+  .tile .num{font-size:32px}
+  .carts,.stale-list{gap:16px}
+  .pixel-cart-head{padding:16px}
+  .pixel-cart .slots{grid-template-columns:repeat(auto-fill,minmax(68px,1fr));gap:8px;padding:12px}
+  .pixel-cart .slot{min-height:88px;padding:8px}
+  .pixel-cart .slot .v{font-size:22px}
+  .mission-board .todo{padding:12px}
+  .controls{width:100%}
+}

@@ -6,7 +6,7 @@
   const REFRESH_MS = 5 * 60 * 1000;
   // 每 30 分鐘抓一次；保留排程與發布延遲空間，超過 70 分鐘才提醒「可能延遲」
   const STALE_DATA_MIN = 70;
-  const APP_VERSION = '1.14.0'; // 改版時同步改 sw.js、version.json、index.html 的 ?v=
+  const APP_VERSION = '1.15.0'; // 改版時同步改 sw.js、version.json、index.html 的 ?v=
   const FLAG = {
     critical: { t: '電量危險', c: 'var(--crit)' },
     low: { t: '電量偏低', c: 'var(--low)' },
@@ -209,7 +209,7 @@
             <span class="v">${unknown ? '—' : d.battery}<small>${unknown ? '' : '%'}</small></span>
             ${stateText ? `<span class="slot-status" aria-hidden="true">${stateText}</span>` : ''}
             <span class="pixel-meter" aria-hidden="true"><span class="pixel-meter-fill"></span></span>
-          </button>${url ? `<a class="slot-jamf ${tier ? tier.cls : ''}" href="${esc(url)}" target="_blank" rel="noopener noreferrer" title="到 Jamf 排查這台（另開分頁）" aria-label="到 Jamf 排查 ${esc(where(d))}（另開分頁）">🔧Jamf</a>` : ''}</div>`;
+          </button>${url ? `<a class="slot-jamf ${tier ? tier.cls : ''}" href="${esc(url)}" target="_blank" rel="noopener noreferrer" title="到 Jamf 排查這台（另開分頁）" aria-label="到 Jamf 排查 ${esc(where(d))}（另開分頁）">Jamf</a>` : ''}</div>`;
         }).join('')}</div><div class="pixel-cart-foot" aria-hidden="true"><span>■ ■ ■</span><span>點選平板查看詳情 ▸</span></div></div>`;
     }).join('');
   }
@@ -224,8 +224,8 @@
   // 左半邊看詳情，右半邊直接開 Jamf（兩個並排的控制項，不能把連結包在按鈕裡）
   function staleItem(d, since, timeText, title) {
     const url = jamfUrlOf(d), tier = ageTier(since);
-    return `<div class="stale-item ${tier ? tier.cls : ''}"><button class="stale-open" data-id="${esc(d.id)}" type="button" title="${esc(d.name)}：查看詳情"><b>${esc(title)}<span>${d.battery ?? '?'}%</span></b><small>${timeText}</small>${tier ? `<em>⚠ ${tier.t}</em>` : ''}</button>${url
-      ? `<a class="stale-jamf" href="${esc(url)}" target="_blank" rel="noopener noreferrer" title="到 Jamf 排查這台（另開分頁）" aria-label="到 Jamf 排查 ${esc(where(d))}（另開分頁）"><span aria-hidden="true">🔧</span>Jamf</a>` : ''}</div>`;
+    return `<div class="stale-item ${tier ? tier.cls : ''}"><button class="stale-open" data-id="${esc(d.id)}" type="button" title="${esc(d.name)}：查看詳情"><b>${esc(title)}<span>${d.battery ?? '?'}%</span></b><small>${timeText}</small>${tier ? `<em>${tier.t}</em>` : ''}</button>${url
+      ? `<a class="stale-jamf" href="${esc(url)}" target="_blank" rel="noopener noreferrer" title="到 Jamf 排查這台（另開分頁）" aria-label="到 Jamf 排查 ${esc(where(d))}（另開分頁）">Jamf</a>` : ''}</div>`;
   }
   const shortNo = (d) => (d.kind === 'other' ? d.name : `${slotNo(d)} 號`);
   const contactText = (d) => (d.contactAt ? `${ago(d.contactAt)}連線` : '從未連線');
@@ -235,7 +235,7 @@
     const list = data.devices.filter((d) => isOffline(d) && ageTier(d.contactAt))
       .sort((a, b) => (Date.parse(a.contactAt) || 0) - (Date.parse(b.contactAt) || 0));
     $('#priorityList').hidden = !list.length;
-    $('#priorityList').innerHTML = list.length ? `<h3>🚨 優先聯繫：超過 1 個月沒連線<span>（${list.length} 台）</span></h3>
+    $('#priorityList').innerHTML = list.length ? `<h3>優先聯繫：超過 1 個月沒連線<span>（${list.length} 台）</span></h3>
       <div class="stale-items">${list.map((d) => staleItem(d, d.contactAt, `最後連線 ${d.contactAt ? new Date(d.contactAt).toLocaleDateString('zh-TW') : '從未'}`, where(d))).join('')}</div>` : '';
   }
 
@@ -287,7 +287,7 @@
     if (d.flags.includes('critical')) return '電量非常低，下一堂課可能撐不住。如果它現在在充電車上，請確認充電線有插好（螢幕應該會出現充電閃電符號）。';
     if (d.flags.includes('low')) return '電量偏低。如果剛下課才放回車上是正常的；若放回車上好幾個小時還是偏低，就要檢查充電線。';
     if (d.battery == null) return '目前沒有電量資料，請確認平板是否已開機、連網並回報。';
-    return '電量正常 👍';
+    return '電量正常';
   }
 
   // 到 Jamf 後台開這台的資產頁（網址裡的 id 就是 Jamf 行動裝置 ID）；登入由網管自己完成，這裡不放帳密
@@ -299,7 +299,7 @@
   function jamfLink(d) {
     const url = jamfUrlOf(d);
     if (!url) return '';
-    return `<a class="btn jamf-link" href="${esc(url)}" target="_blank" rel="noopener noreferrer">🔧 到 Jamf 排查這台（另開分頁）</a>
+    return `<a class="btn jamf-link" href="${esc(url)}" target="_blank" rel="noopener noreferrer">到 Jamf 排查這台（另開分頁）</a>
       <p class="jamf-note">需要網管帳號登入 Jamf 才看得到。</p>`;
   }
 
@@ -400,11 +400,11 @@
     const staleCount = data.devices.filter((d) => d.kind === 'student' && d.flags.includes('stale')).length;
     const offlineCount = data.devices.filter((d) => d.kind === 'student' && isOffline(d)).length;
     $('#printSheet').innerHTML = `
-      <header class="ps-head"><h1>🔌 iPad 充電車巡車單</h1>
+      <header class="ps-head"><h1>iPad 充電車巡車單</h1>
         <p>${esc(school)}・資料時間 ${when(data.generatedAt)}・列印時間 ${now}・學生機要檢查 ${todo.length} 台</p></header>
       ${legend}
       <h2>一、今天要去檢查的平板（${todo.length} 台）</h2>
-      ${todo.length ? `<table class="ps-table"><thead><tr><th>車／號碼</th><th>電量</th><th>問題</th><th>裝置名稱／回報時間</th><th>現場檢查結果</th></tr></thead><tbody>${rows}</tbody></table>` : '<p class="ps-empty">目前沒有需要檢查的平板 🎉</p>'}
+      ${todo.length ? `<table class="ps-table"><thead><tr><th>車／號碼</th><th>電量</th><th>問題</th><th>裝置名稱／回報時間</th><th>現場檢查結果</th></tr></thead><tbody>${rows}</tbody></table>` : '<p class="ps-empty">目前沒有需要檢查的平板</p>'}
       ${staleCount ? `<p class="ps-note">另有 ${staleCount} 台學生機 ${staleDays()} 天以上沒更新電量（失聯 ${offlineCount} 台、有連線 ${staleCount - offlineCount} 台），格子圖中以「久」與虛線框標示，可以順便確認。</p>` : ''}
       <h2 class="ps-break">二、各充電車格子圖（號碼＝平板編號）</h2>
       ${legend}

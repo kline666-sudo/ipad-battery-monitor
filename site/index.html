@@ -28,7 +28,7 @@
 <meta name="twitter:title" content="iPad 電量監控站｜石門國小資訊組">
 <meta name="twitter:description" content="每 30 分鐘自動從 Jamf 巡查全校 iPad 電量，找出可能沒插好或壞掉的充電線。">
 <meta name="twitter:image" content="https://cagoooo.github.io/ipad-battery-monitor/og.png?v=1.3.0">
-<link rel="stylesheet" href="style.css?v=1.14.0">
+<link rel="stylesheet" href="style.css?v=1.15.0">
 </head>
 <body>
 <header class="top">
@@ -54,7 +54,6 @@
   <section class="panel mission-board" id="todo">
     <div class="panel-head">
       <div>
-        <span class="mission-eyebrow">✨ 今日巡檢任務</span>
         <h2>今天要去檢查的平板</h2>
         <p class="hint">找到需要留意的平板，確認充電狀況後打勾。平板回報新電量時，勾選會自動取消。</p>
         <p class="mission-progress" id="missionProgress" aria-live="polite"></p>
@@ -72,7 +71,7 @@
     <div class="panel-head">
       <div>
         <h2>充電車總覽</h2>
-        <p class="hint">每張卡片是一台平板，色條長度代表回報電量；卡片顏色與文字標示狀態。角標「夜」代表半夜沒充飽、「續」代表連續低電量。資料過期或未知時優先顯示灰色（超過 1 個月轉橘色、超過 2 個月轉紅色），其餘先顯示較急的電量狀態。需要留意的格子下方有「🔧Jamf」可直接排查。點一下查看詳情。</p>
+        <p class="hint">每張卡片是一台平板，色條長度代表回報電量；卡片顏色與文字標示狀態。角標「夜」代表半夜沒充飽、「續」代表連續低電量。資料過期或未知時優先顯示灰色（超過 1 個月轉橘色、超過 2 個月轉紅色），其餘先顯示較急的電量狀態。需要留意的格子下方有「Jamf」可直接排查。點一下查看詳情。</p>
       </div>
       <div class="legend">
         <span><i class="c-ok"></i>正常</span>
@@ -91,7 +90,7 @@
     <div class="panel-head">
       <div>
         <h2>失聯的平板</h2>
-        <p class="hint">超過 <b data-t="staleDays">3</b> 天沒跟 Jamf 聯絡，畫面上的電量是舊的。可能沒電關機、沒連網、放車的地方停電或遺失，建議找出來開機連上 Wi-Fi。時間是「最後一次連線」。<strong>橘色是超過 1 個月、紅色是超過 2 個月</strong>。按右側「🔧 Jamf」直接到後台排查（需網管登入）。</p>
+        <p class="hint">超過 <b data-t="staleDays">3</b> 天沒跟 Jamf 聯絡，畫面上的電量是舊的。可能沒電關機、沒連網、放車的地方停電或遺失，建議找出來開機連上 Wi-Fi。時間是「最後一次連線」。<strong>橘色是超過 1 個月、紅色是超過 2 個月</strong>。按右側「Jamf」直接到後台排查（需網管登入）。</p>
       </div>
     </div>
     <div id="priorityList" class="priority" hidden></div>
@@ -102,7 +101,7 @@
     <div class="panel-head">
       <div>
         <h2>有連線，但電量沒更新的平板</h2>
-        <p class="hint"><b data-t="staleDays">3</b> 天內還有跟 Jamf 聯絡，所以不算失聯；只是超過 <b data-t="staleDays">3</b> 天沒交回新的電量。可以解鎖喚醒平板，若一直沒更新再到 Jamf 檢查。時間是「電量資料的時間」。按右側「🔧 Jamf」直接到後台排查（需網管登入）。</p>
+        <p class="hint"><b data-t="staleDays">3</b> 天內還有跟 Jamf 聯絡，所以不算失聯；只是超過 <b data-t="staleDays">3</b> 天沒交回新的電量。可以解鎖喚醒平板，若一直沒更新再到 Jamf 檢查。時間是「電量資料的時間」。按右側「Jamf」直接到後台排查（需網管登入）。</p>
       </div>
     </div>
     <div id="idleList" class="stale-list"></div>
@@ -141,7 +140,7 @@
     <p class="site-credit">Made with <span class="site-credit__heart" aria-label="愛心">❤️</span> by
       <a href="https://cagoooo.github.io/Akai/" target="_blank" rel="noopener noreferrer" class="site-credit__author">阿凱老師</a>
       <span class="footer-school"><span class="footer-dot" aria-hidden="true">・</span><span data-school="fullName">桃園市龍潭區石門國民小學</span></span></p>
-    <p class="version-tag">v1.14.0</p>
+    <p class="version-tag">v1.15.0</p>
   </div>
 </footer>
 
@@ -152,6 +151,6 @@
   <button type="button" class="btn-update" id="updateNow">立即更新</button>
   <button type="button" class="btn-later" id="updateLater" aria-label="稍後再說">稍後</button>
 </div>
-<script src="app.js?v=1.14.0"></script>
+<script src="app.js?v=1.15.0"></script>
 </body>
 </html>
